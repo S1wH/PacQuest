@@ -1,0 +1,112 @@
+[
+ {
+  "id": "fright_plus",
+  "name_key": "effect_fright_plus",
+  "desc_key": "effect_fright_plus_desc",
+  "color": [
+   90,
+   200,
+   255
+  ],
+  "sort": 0
+ },
+ {
+  "id": "score_up",
+  "name_key": "effect_score_up",
+  "desc_key": "effect_score_up_desc",
+  "color": [
+   255,
+   205,
+   50
+  ],
+  "sort": 1
+ },
+ {
+  "id": "combo_x2",
+  "name_key": "effect_combo_x2",
+  "desc_key": "effect_combo_x2_desc",
+  "color": [
+   255,
+   90,
+   210
+  ],
+  "sort": 2
+ },
+ {
+  "id": "speed_burst",
+  "name_key": "effect_speed_burst",
+  "desc_key": "effect_speed_burst_desc",
+  "color": [
+   255,
+   160,
+   40
+  ],
+  "sort": 3
+ },
+ {
+  "id": "revive",
+  "name_key": "effect_revive",
+  "desc_key": "effect_revive_desc",
+  "color": [
+   255,
+   120,
+   170
+  ],
+  "sort": 4
+ },
+ {
+  "id": "pellet_magnet",
+  "name_key": "effect_pellet_magnet",
+  "desc_key": "effect_pellet_magnet_desc",
+  "color": [
+   110,
+   235,
+   255
+  ],
+  "sort": 5
+ },
+ {
+  "id": "phase",
+  "name_key": "effect_phase",
+  "desc_key": "effect_phase_desc",
+  "color": [
+   190,
+   120,
+   255
+  ],
+  "sort": 6
+ },
+ {
+  "id": "ghost_slow",
+  "name_key": "effect_ghost_slow",
+  "desc_key": "effect_ghost_slow_desc",
+  "color": [
+   120,
+   255,
+   160
+  ],
+  "sort": 7
+ },
+ {
+  "id": "shield",
+  "name_key": "effect_shield",
+  "desc_key": "effect_shield_desc",
+  "color": [
+   90,
+   230,
+   255
+  ],
+  "sort": 8
+ },
+ {
+  "id": "extra_life",
+  "name_key": "effect_extra_life",
+  "desc_key": "effect_extra_life_desc",
+  "color": [
+   255,
+   190,
+   60
+  ],
+  "sort": 9
+ }
+]

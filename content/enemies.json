@@ -1,0 +1,72 @@
+[
+ {
+  "id": "shadow",
+  "name_key": "enemy_shadow",
+  "color": [
+   235,
+   60,
+   70
+  ],
+  "sort": 0
+ },
+ {
+  "id": "ambusher",
+  "name_key": "enemy_ambusher",
+  "color": [
+   255,
+   140,
+   190
+  ],
+  "sort": 1
+ },
+ {
+  "id": "flanker",
+  "name_key": "enemy_flanker",
+  "color": [
+   90,
+   230,
+   255
+  ],
+  "sort": 2
+ },
+ {
+  "id": "wanderer",
+  "name_key": "enemy_wanderer",
+  "color": [
+   255,
+   150,
+   40
+  ],
+  "sort": 3
+ },
+ {
+  "id": "hunter",
+  "name_key": "enemy_hunter",
+  "color": [
+   255,
+   90,
+   210
+  ],
+  "sort": 4
+ },
+ {
+  "id": "phantom",
+  "name_key": "enemy_phantom",
+  "color": [
+   190,
+   110,
+   255
+  ],
+  "sort": 5
+ },
+ {
+  "id": "tank",
+  "name_key": "enemy_tank",
+  "color": [
+   90,
+   235,
+   140
+  ],
+  "sort": 6
+ }
+]

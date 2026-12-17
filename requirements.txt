@@ -1,0 +1,4 @@
+pygame-ce>=2.5
+redis>=5
+# optional fallback when no Redis server is running:
+fakeredis>=2

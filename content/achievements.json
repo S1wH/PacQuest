@@ -1,0 +1,354 @@
+[
+ {
+  "id": "first_step",
+  "name_key": "ach_first_step",
+  "desc_key": "ach_first_step_desc",
+  "icon": "flag",
+  "color": [
+   255,
+   220,
+   60
+  ],
+  "reward": 5,
+  "trigger": "clears",
+  "threshold": 1,
+  "hidden": false,
+  "sort": 0
+ },
+ {
+  "id": "ghost_hunter",
+  "name_key": "ach_ghost_hunter",
+  "desc_key": "ach_ghost_hunter_desc",
+  "icon": "ghost",
+  "color": [
+   90,
+   220,
+   255
+  ],
+  "reward": 10,
+  "trigger": "ghosts",
+  "threshold": 25,
+  "hidden": false,
+  "sort": 1
+ },
+ {
+  "id": "combo_master",
+  "name_key": "ach_combo_master",
+  "desc_key": "ach_combo_master_desc",
+  "icon": "flame",
+  "color": [
+   255,
+   90,
+   210
+  ],
+  "reward": 15,
+  "trigger": "combo",
+  "threshold": 4,
+  "hidden": false,
+  "sort": 2
+ },
+ {
+  "id": "flawless",
+  "name_key": "ach_flawless",
+  "desc_key": "ach_flawless_desc",
+  "icon": "shield",
+  "color": [
+   90,
+   235,
+   140
+  ],
+  "reward": 10,
+  "trigger": "no_death",
+  "threshold": 1,
+  "hidden": false,
+  "sort": 3
+ },
+ {
+  "id": "chapter_1",
+  "name_key": "ach_chapter_1",
+  "desc_key": "ach_chapter_1_desc",
+  "icon": "trophy",
+  "color": [
+   80,
+   150,
+   255
+  ],
+  "reward": 15,
+  "trigger": "chapter",
+  "threshold": 1,
+  "hidden": false,
+  "sort": 4
+ },
+ {
+  "id": "halfway",
+  "name_key": "ach_halfway",
+  "desc_key": "ach_halfway_desc",
+  "icon": "bolt",
+  "color": [
+   190,
+   120,
+   255
+  ],
+  "reward": 20,
+  "trigger": "clears",
+  "threshold": 12,
+  "hidden": false,
+  "sort": 5
+ },
+ {
+  "id": "collector",
+  "name_key": "ach_collector",
+  "desc_key": "ach_collector_desc",
+  "icon": "crystal",
+  "color": [
+   110,
+   235,
+   255
+  ],
+  "reward": 20,
+  "trigger": "skins",
+  "threshold": 4,
+  "hidden": false,
+  "sort": 6
+ },
+ {
+  "id": "rich",
+  "name_key": "ach_rich",
+  "desc_key": "ach_rich_desc",
+  "icon": "crown",
+  "color": [
+   255,
+   205,
+   50
+  ],
+  "reward": 25,
+  "trigger": "crystals",
+  "threshold": 300,
+  "hidden": false,
+  "sort": 7
+ },
+ {
+  "id": "chapter_master",
+  "name_key": "ach_chapter_master",
+  "desc_key": "ach_chapter_master_desc",
+  "icon": "medal",
+  "color": [
+   255,
+   150,
+   40
+  ],
+  "reward": 30,
+  "trigger": "chapter",
+  "threshold": 4,
+  "hidden": false,
+  "sort": 8
+ },
+ {
+  "id": "maze_master",
+  "name_key": "ach_maze_master",
+  "desc_key": "ach_maze_master_desc",
+  "icon": "maze",
+  "color": [
+   200,
+   130,
+   255
+  ],
+  "reward": 35,
+  "trigger": "clears",
+  "threshold": 24,
+  "hidden": false,
+  "sort": 9
+ },
+ {
+  "id": "high_scorer",
+  "name_key": "ach_high_scorer",
+  "desc_key": "ach_high_scorer_desc",
+  "icon": "star",
+  "color": [
+   120,
+   255,
+   160
+  ],
+  "reward": 25,
+  "trigger": "score",
+  "threshold": 10000,
+  "hidden": false,
+  "sort": 10
+ },
+ {
+  "id": "boss_slayer",
+  "name_key": "ach_boss_slayer",
+  "desc_key": "ach_boss_slayer_desc",
+  "icon": "skull",
+  "color": [
+   240,
+   70,
+   80
+  ],
+  "reward": 50,
+  "trigger": "boss",
+  "threshold": 1,
+  "hidden": false,
+  "sort": 11
+ },
+ {
+  "id": "soul_collector",
+  "name_key": "ach_soul_collector",
+  "desc_key": "ach_soul_collector_desc",
+  "icon": "mask",
+  "color": [
+   190,
+   110,
+   255
+  ],
+  "reward": 30,
+  "trigger": "ghosts",
+  "threshold": 100,
+  "hidden": false,
+  "sort": 12
+ },
+ {
+  "id": "fruit_fan",
+  "name_key": "ach_fruit_fan",
+  "desc_key": "ach_fruit_fan_desc",
+  "icon": "cherry",
+  "color": [
+   255,
+   90,
+   90
+  ],
+  "reward": 20,
+  "trigger": "fruit_total",
+  "threshold": 25,
+  "hidden": false,
+  "sort": 13
+ },
+ {
+  "id": "speed_demon",
+  "name_key": "ach_speed_demon",
+  "desc_key": "ach_speed_demon_desc",
+  "icon": "rocket",
+  "color": [
+   255,
+   160,
+   40
+  ],
+  "reward": 20,
+  "trigger": "skin_speed",
+  "threshold": 6,
+  "hidden": false,
+  "sort": 14
+ },
+ {
+  "id": "close_call",
+  "name_key": "ach_close_call",
+  "desc_key": "ach_close_call_desc",
+  "icon": "heart",
+  "color": [
+   255,
+   120,
+   170
+  ],
+  "reward": 15,
+  "trigger": "last_life",
+  "threshold": 1,
+  "hidden": true,
+  "sort": 15
+ },
+ {
+  "id": "powerless",
+  "name_key": "ach_powerless",
+  "desc_key": "ach_powerless_desc",
+  "icon": "eye",
+  "color": [
+   90,
+   230,
+   255
+  ],
+  "reward": 25,
+  "trigger": "powerfree",
+  "threshold": 1,
+  "hidden": true,
+  "sort": 16
+ },
+ {
+  "id": "stubborn",
+  "name_key": "ach_stubborn",
+  "desc_key": "ach_stubborn_desc",
+  "icon": "clock",
+  "color": [
+   160,
+   160,
+   190
+  ],
+  "reward": 15,
+  "trigger": "deaths_total",
+  "threshold": 25,
+  "hidden": true,
+  "sort": 17
+ },
+ {
+  "id": "full_wardrobe",
+  "name_key": "ach_full_wardrobe",
+  "desc_key": "ach_full_wardrobe_desc",
+  "icon": "diamond",
+  "color": [
+   110,
+   235,
+   255
+  ],
+  "reward": 50,
+  "trigger": "skins_all",
+  "threshold": 1,
+  "hidden": false,
+  "sort": 18
+ },
+ {
+  "id": "legend",
+  "name_key": "ach_legend",
+  "desc_key": "ach_legend_desc",
+  "icon": "planet",
+  "color": [
+   90,
+   150,
+   255
+  ],
+  "reward": 40,
+  "trigger": "score_total",
+  "threshold": 100000,
+  "hidden": false,
+  "sort": 19
+ },
+ {
+  "id": "untouchable",
+  "name_key": "ach_untouchable",
+  "desc_key": "ach_untouchable_desc",
+  "icon": "spark",
+  "color": [
+   120,
+   255,
+   160
+  ],
+  "reward": 30,
+  "trigger": "no_death_streak",
+  "threshold": 3,
+  "hidden": true,
+  "sort": 20
+ },
+ {
+  "id": "completionist",
+  "name_key": "ach_completionist",
+  "desc_key": "ach_completionist_desc",
+  "icon": "infinity",
+  "color": [
+   255,
+   205,
+   50
+  ],
+  "reward": 100,
+  "trigger": "achievements",
+  "threshold": 21,
+  "hidden": true,
+  "sort": 21
+ }
+]

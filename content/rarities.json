@@ -1,0 +1,46 @@
+[
+ {
+  "id": "common",
+  "name_key": "rarity_common",
+  "label_key": "rarity_label_common",
+  "color": [
+   170,
+   190,
+   220
+  ],
+  "sort": 0
+ },
+ {
+  "id": "rare",
+  "name_key": "rarity_rare",
+  "label_key": "rarity_label_rare",
+  "color": [
+   90,
+   200,
+   255
+  ],
+  "sort": 1
+ },
+ {
+  "id": "mythic",
+  "name_key": "rarity_mythic",
+  "label_key": "rarity_label_mythic",
+  "color": [
+   190,
+   120,
+   255
+  ],
+  "sort": 2
+ },
+ {
+  "id": "legendary",
+  "name_key": "rarity_legendary",
+  "label_key": "rarity_label_legendary",
+  "color": [
+   255,
+   190,
+   60
+  ],
+  "sort": 3
+ }
+]

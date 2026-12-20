@@ -24,9 +24,9 @@
  {
   "id": "lime",
   "name_key": "skin_lime",
-  "price": 25,
+  "price": 20,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.01,
   "color": [
    150,
    245,
@@ -46,7 +46,7 @@
  {
   "id": "lemon",
   "name_key": "skin_lemon",
-  "price": 25,
+  "price": 20,
   "rarity": "common",
   "speed": 0.01,
   "color": [
@@ -68,9 +68,9 @@
  {
   "id": "ocean",
   "name_key": "skin_ocean",
-  "price": 30,
+  "price": 25,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.01,
   "color": [
    60,
    150,
@@ -90,9 +90,9 @@
  {
   "id": "peach",
   "name_key": "skin_peach",
-  "price": 30,
+  "price": 25,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.02,
   "color": [
    255,
    180,
@@ -112,9 +112,9 @@
  {
   "id": "sand",
   "name_key": "skin_sand",
-  "price": 30,
+  "price": 25,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.02,
   "color": [
    230,
    205,
@@ -134,9 +134,9 @@
  {
   "id": "lilac",
   "name_key": "skin_lilac",
-  "price": 35,
+  "price": 30,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.02,
   "color": [
    200,
    160,
@@ -156,9 +156,9 @@
  {
   "id": "mint",
   "name_key": "skin_mint",
-  "price": 35,
+  "price": 30,
   "rarity": "common",
-  "speed": 0.01,
+  "speed": 0.02,
   "color": [
    110,
    245,
@@ -178,9 +178,9 @@
  {
   "id": "berry",
   "name_key": "skin_berry",
-  "price": 40,
+  "price": 35,
   "rarity": "common",
-  "speed": 0.01,
+  "speed": 0.03,
   "color": [
    230,
    60,
@@ -200,9 +200,9 @@
  {
   "id": "crimson",
   "name_key": "skin_crimson",
-  "price": 40,
+  "price": 35,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.03,
   "color": [
    240,
    60,
@@ -222,9 +222,9 @@
  {
   "id": "sunset",
   "name_key": "skin_sunset",
-  "price": 40,
+  "price": 35,
   "rarity": "common",
-  "speed": 0.01,
+  "speed": 0.03,
   "color": [
    255,
    140,
@@ -244,9 +244,9 @@
  {
   "id": "steel",
   "name_key": "skin_steel",
-  "price": 45,
+  "price": 40,
   "rarity": "common",
-  "speed": 0.0,
+  "speed": 0.03,
   "color": [
    150,
    165,
@@ -266,9 +266,9 @@
  {
   "id": "emerald",
   "name_key": "skin_emerald",
-  "price": 60,
+  "price": 80,
   "rarity": "rare",
-  "speed": 0.02,
+  "speed": 0.04,
   "color": [
    70,
    235,
@@ -288,9 +288,9 @@
  {
   "id": "aqua",
   "name_key": "skin_aqua",
-  "price": 70,
+  "price": 90,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.04,
   "color": [
    60,
    220,
@@ -310,9 +310,9 @@
  {
   "id": "rose",
   "name_key": "skin_rose",
-  "price": 70,
+  "price": 90,
   "rarity": "rare",
-  "speed": 0.02,
+  "speed": 0.04,
   "color": [
    255,
    120,
@@ -332,9 +332,9 @@
  {
   "id": "violet",
   "name_key": "skin_violet",
-  "price": 75,
+  "price": 100,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.05,
   "color": [
    150,
    90,
@@ -354,9 +354,9 @@
  {
   "id": "ice",
   "name_key": "skin_ice",
-  "price": 80,
+  "price": 110,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.05,
   "color": [
    120,
    225,
@@ -376,9 +376,9 @@
  {
   "id": "copper",
   "name_key": "skin_copper",
-  "price": 90,
+  "price": 110,
   "rarity": "rare",
-  "speed": 0.02,
+  "speed": 0.05,
   "color": [
    220,
    130,
@@ -398,9 +398,9 @@
  {
   "id": "frost",
   "name_key": "skin_frost",
-  "price": 95,
+  "price": 120,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.05,
   "color": [
    170,
    220,
@@ -418,33 +418,11 @@
   "effect_value": 0
  },
  {
-  "id": "jade",
-  "name_key": "skin_jade",
-  "price": 100,
-  "rarity": "rare",
-  "speed": 0.02,
-  "color": [
-   50,
-   200,
-   150
-  ],
-  "accent": [
-   170,
-   255,
-   220
-  ],
-  "style": "plain",
-  "unlock_achievement": null,
-  "sort": 19,
-  "effect": null,
-  "effect_value": 0
- },
- {
   "id": "amber",
   "name_key": "skin_amber",
-  "price": 110,
+  "price": 140,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.06,
   "color": [
    255,
    180,
@@ -457,16 +435,16 @@
   ],
   "style": "gold",
   "unlock_achievement": null,
-  "sort": 20,
+  "sort": 19,
   "effect": null,
   "effect_value": 0
  },
  {
   "id": "sapphire",
   "name_key": "skin_sapphire",
-  "price": 120,
+  "price": 160,
   "rarity": "rare",
-  "speed": 0.03,
+  "speed": 0.06,
   "color": [
    40,
    90,
@@ -479,38 +457,38 @@
   ],
   "style": "neon",
   "unlock_achievement": null,
-  "sort": 21,
+  "sort": 20,
   "effect": null,
   "effect_value": 0
  },
  {
-  "id": "royal",
-  "name_key": "skin_royal",
-  "price": 160,
-  "rarity": "mythic",
+  "id": "jade",
+  "name_key": "skin_jade",
+  "price": 120,
+  "rarity": "rare",
   "speed": 0.04,
   "color": [
-   175,
-   110,
-   255
+   50,
+   200,
+   150
   ],
   "accent": [
+   170,
    255,
-   215,
-   90
+   220
   ],
-  "style": "royal",
+  "style": "plain",
   "unlock_achievement": null,
-  "sort": 22,
-  "effect": "fright_plus",
-  "effect_value": 2.5
+  "sort": 21,
+  "effect": "crystal_boost",
+  "effect_value": 20
  },
  {
   "id": "gold",
   "name_key": "skin_gold",
-  "price": 180,
+  "price": 350,
   "rarity": "mythic",
-  "speed": 0.04,
+  "speed": 0.07,
   "color": [
    255,
    205,
@@ -523,16 +501,16 @@
   ],
   "style": "gold",
   "unlock_achievement": null,
-  "sort": 23,
+  "sort": 22,
   "effect": "score_up",
   "effect_value": 20
  },
  {
   "id": "candy",
   "name_key": "skin_candy",
-  "price": 180,
+  "price": 400,
   "rarity": "mythic",
-  "speed": 0.04,
+  "speed": 0.08,
   "color": [
    255,
    140,
@@ -545,16 +523,38 @@
   ],
   "style": "neon",
   "unlock_achievement": null,
-  "sort": 24,
+  "sort": 23,
   "effect": "combo_x2",
   "effect_value": 2
  },
  {
+  "id": "royal",
+  "name_key": "skin_royal",
+  "price": 450,
+  "rarity": "mythic",
+  "speed": 0.07,
+  "color": [
+   175,
+   110,
+   255
+  ],
+  "accent": [
+   255,
+   215,
+   90
+  ],
+  "style": "royal",
+  "unlock_achievement": null,
+  "sort": 24,
+  "effect": "fright_plus",
+  "effect_value": 2.5
+ },
+ {
   "id": "prism",
   "name_key": "skin_prism",
-  "price": 200,
+  "price": 500,
   "rarity": "mythic",
-  "speed": 0.05,
+  "speed": 0.08,
   "color": [
    255,
    120,
@@ -572,33 +572,11 @@
   "effect_value": 25
  },
  {
-  "id": "phoenix",
-  "name_key": "skin_phoenix",
-  "price": 220,
-  "rarity": "mythic",
-  "speed": 0.05,
-  "color": [
-   255,
-   100,
-   40
-  ],
-  "accent": [
-   255,
-   220,
-   80
-  ],
-  "style": "fire",
-  "unlock_achievement": "soul_collector",
-  "sort": 26,
-  "effect": "revive",
-  "effect_value": 1
- },
- {
   "id": "galaxy",
   "name_key": "skin_galaxy",
-  "price": 240,
+  "price": 550,
   "rarity": "mythic",
-  "speed": 0.05,
+  "speed": 0.09,
   "color": [
    120,
    90,
@@ -611,16 +589,16 @@
   ],
   "style": "star",
   "unlock_achievement": null,
-  "sort": 27,
+  "sort": 26,
   "effect": "pellet_magnet",
   "effect_value": 1
  },
  {
   "id": "neon",
   "name_key": "skin_neon",
-  "price": 180,
-  "rarity": "legendary",
-  "speed": 0.06,
+  "price": 700,
+  "rarity": "mythic",
+  "speed": 0.09,
   "color": [
    255,
    70,
@@ -633,16 +611,16 @@
   ],
   "style": "neon",
   "unlock_achievement": "combo_master",
-  "sort": 28,
+  "sort": 27,
   "effect": "phase",
   "effect_value": 3
  },
  {
   "id": "shadow",
   "name_key": "skin_shadow",
-  "price": 220,
+  "price": 900,
   "rarity": "legendary",
-  "speed": 0.08,
+  "speed": 0.1,
   "color": [
    55,
    55,
@@ -655,16 +633,16 @@
   ],
   "style": "shadow",
   "unlock_achievement": "untouchable",
-  "sort": 29,
+  "sort": 28,
   "effect": "ghost_slow",
   "effect_value": 8
  },
  {
   "id": "aurora",
   "name_key": "skin_aurora",
-  "price": 320,
+  "price": 1500,
   "rarity": "legendary",
-  "speed": 0.07,
+  "speed": 0.11,
   "color": [
    80,
    255,
@@ -677,16 +655,38 @@
   ],
   "style": "neon",
   "unlock_achievement": null,
-  "sort": 30,
+  "sort": 29,
   "effect": "shield",
+  "effect_value": 1
+ },
+ {
+  "id": "phoenix",
+  "name_key": "skin_phoenix",
+  "price": 1200,
+  "rarity": "legendary",
+  "speed": 0.1,
+  "color": [
+   255,
+   100,
+   40
+  ],
+  "accent": [
+   255,
+   220,
+   80
+  ],
+  "style": "fire",
+  "unlock_achievement": "soul_collector",
+  "sort": 30,
+  "effect": "revive",
   "effect_value": 1
  },
  {
   "id": "eclipse",
   "name_key": "skin_eclipse",
-  "price": 380,
+  "price": 1600,
   "rarity": "legendary",
-  "speed": 0.08,
+  "speed": 0.2,
   "color": [
    30,
    25,
@@ -700,7 +700,7 @@
   "style": "shadow",
   "unlock_achievement": "boss_slayer",
   "sort": 31,
-  "effect": "extra_life",
-  "effect_value": 1
+  "effect": null,
+  "effect_value": 0
  }
 ]

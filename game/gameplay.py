@@ -90,8 +90,6 @@ class GameScene:
             self.phase_seconds = value
         elif effect == "shield":
             self.shield_charges = 1
-        elif effect == "extra_life":
-            self.start_lives = START_LIVES + 1
         elif effect == "revive":
             self.revive_charges = 1
         self.effect = self.app.content.effect(effect)
@@ -309,6 +307,8 @@ class GameScene:
             self.fright = self.level.power_time + self.fright_bonus
             if self.burst_bonus:
                 self.burst_timer = 3.0
+            if self.skin_effect == "shield":
+                self.shield_charges = 1
             self.combo = 0
             for g in self.ghosts:
                 if g.state == "active":
@@ -380,6 +380,10 @@ class GameScene:
             self.app.audio.play("extra_life")
             self._respawn()
             self.invuln = 2.0
+            # Phoenix flame: rebirth frightens every ghost for a few seconds.
+            self.fright = 5.0
+            for g in self.ghosts:
+                g.frightened = True
             return
         self.lives -= 1
         if self.lives <= 0:
@@ -395,6 +399,9 @@ class GameScene:
         self.best = best
         self.new_record = self.score > prev_best
         self.reward = self.level.reward if first else max(1, self.level.reward // 3)
+        if self.skin_effect == "crystal_boost":
+            value = float(self.skin.get("effect_value") or 0)
+            self.reward += max(1, int(round(self.reward * value / 100.0)))
         self.app.db.add_crystals(self.reward)
         if self.deaths == 0:
             self.app.db.set_stat(

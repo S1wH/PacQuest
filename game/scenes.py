@@ -448,9 +448,11 @@ class LevelSelectScene(Scene):
 
 # ---------------------------------------------------------------------------
 class ShopScene(Scene):
-    TOP = 74
-    CARD_H = 76
-    ROW_STEP = 84
+    TOP = 72
+    CARD_W = 150
+    CARD_H = 84
+    COL_STEP = 155
+    ROW_STEP = 90
     COLS = 3
     VISIBLE_ROWS = 3
 
@@ -624,9 +626,9 @@ class ShopScene(Scene):
     # -- layout -------------------------------------------------------------
     def _card_rect(self, i):
         row, col = divmod(i, self.COLS)
-        return pygame.Rect(12 + col * 154,
+        return pygame.Rect(10 + col * self.COL_STEP,
                            self.TOP + (row - self.scroll_row) * self.ROW_STEP,
-                           140, self.CARD_H)
+                           self.CARD_W, self.CARD_H)
 
     def _tab_rects(self):
         return (pygame.Rect(30, 32, 210, 18), pygame.Rect(250, 32, 210, 18))
@@ -639,7 +641,7 @@ class ShopScene(Scene):
         rows = (len(self.items) + self.COLS - 1) // self.COLS
         if rows <= self.VISIBLE_ROWS:
             return
-        track = pygame.Rect(466, self.TOP, 5, self.VISIBLE_ROWS * self.ROW_STEP - 8)
+        track = pygame.Rect(473, self.TOP, 5, self.VISIBLE_ROWS * self.ROW_STEP - 8)
         pygame.draw.rect(surf, (20, 20, 40), track)
         pygame.draw.rect(surf, PANEL_EDGE, track, 1)
         thumb = max(18, int(track.h * self.VISIBLE_ROWS / rows))
@@ -705,53 +707,63 @@ class ShopScene(Scene):
                     k = (math.sin(self.time * 3 + i * 0.9) + 1) / 2
                     glow = lerp_color(rarity.color, (255, 255, 255), k * 0.55)
                     pygame.draw.rect(surf, glow, rect.inflate(2, 2), 1)
-                draw_pacman(surf, rect.x + 20, rect.y + 40, 9,
+                draw_pacman(surf, rect.x + 18, rect.y + 11, 7,
                             8 + 28 * abs(math.sin(self.time * 4)), RIGHT, skin, self.time)
-                text(surf, self.t(skin["name_key"]), FS_SMALL,
-                     YELLOW if selected else WHITE, (rect.x + 38, rect.y + 4), bold=selected)
+                name = wrap_text(self.t(skin["name_key"]), FS_SMALL, rect.w - 40,
+                                 max_lines=1)
+                text(surf, name[0] if name else "", FS_SMALL,
+                     YELLOW if selected else WHITE, (rect.x + 32, rect.y + 4), bold=selected)
                 text(surf, self.t(rarity.label_key), FS_TINY,
-                     rarity.color, (rect.x + 38, rect.y + 20))
+                     rarity.color, (rect.x + 8, rect.y + 20))
                 speed_label = (f"+{int(round(skin['speed'] * 100))}%"
                                if skin["speed"] > 0 else "")
                 if speed_label:
                     text(surf, speed_label, FS_TINY, GREEN,
-                         (rect.right - 6, rect.y + 52), anchor="topright")
+                         (rect.right - 8, rect.y + 20), anchor="topright")
                 if equipped:
                     text(surf, self.t("equipped"), FS_TINY, GREEN,
-                         (rect.x + 38, rect.y + 36))
+                         (rect.x + 8, rect.y + 36))
                 elif owned:
-                    text(surf, self.t("owned"), FS_TINY, GRAY, (rect.x + 38, rect.y + 36))
+                    text(surf, self.t("owned"), FS_TINY, GRAY, (rect.x + 8, rect.y + 36))
                 else:
                     locked = self._locked_skin(skin)
                     if locked is not None:
-                        draw_lock(surf, rect.x + 45, rect.y + 40, rarity.color)
-                        label = wrap_text(self._achievement_label(locked), FS_TINY, 78,
-                                          max_lines=1)
+                        draw_lock(surf, rect.x + 12, rect.y + 42, rarity.color)
+                        label = wrap_text(self._achievement_label(locked), FS_TINY,
+                                          rect.w - 28, max_lines=1)
                         text(surf, label[0] if label else "", FS_TINY, rarity.color,
-                             (rect.x + 54, rect.y + 36))
+                             (rect.x + 20, rect.y + 36))
                     else:
-                        draw_crystal(surf, rect.x + 44, rect.y + 40, 4)
+                        draw_crystal(surf, rect.x + 11, rect.y + 42, 4)
                         text(surf, str(skin["price"]), FS_TINY, CRYSTAL,
-                             (rect.x + 54, rect.y + 36))
+                             (rect.x + 22, rect.y + 36))
                 effect = self.app.content.effect(skin.get("effect"))
                 if effect is not None:
-                    reserved = (text_width(speed_label, FS_TINY) + 6) if speed_label else 0
-                    label = wrap_text(self.t(effect.name_key), FS_TINY, 98 - reserved,
-                                      max_lines=1)
-                    text(surf, label[0] if label else "", FS_TINY, effect.color,
-                         (rect.x + 38, rect.y + 52))
+                    lines = wrap_text(self.t(effect.name_key), FS_TINY,
+                                      rect.w - 16, max_lines=2)
+                    for j, line in enumerate(lines):
+                        text(surf, line, FS_TINY, effect.color,
+                             (rect.x + 8, rect.y + 52 + j * 14))
         self._draw_scrollbar(surf)
         if self.message:
             text(surf, self.message, FS_SMALL, ORANGE,
-                 (LOGICAL_W // 2, 328), anchor="midtop", bold=True)
-        else:
-            effect = (self.app.content.effect(self.items[self.sel].get("effect"))
-                      if self.items else None)
+                 (LOGICAL_W // 2, 340), anchor="midtop", bold=True)
+        elif self.items:
+            skin = self.items[self.sel]
+            effect = self.app.content.effect(skin.get("effect"))
             if effect is not None:
-                line = wrap_text(f"{self.t(effect.name_key)}: {self.t(effect.desc_key)}",
-                                 FS_TINY, 462, max_lines=1)
-                text(surf, line[0] if line else "", FS_TINY, effect.color,
-                     (LOGICAL_W // 2, 328), anchor="midtop")
+                line = f"{self.t(effect.name_key)}: {self.t(effect.desc_key)}"
+                color = effect.color
+            elif skin["speed"] > 0:
+                line = self.t("skin_speed_only", n=int(round(skin["speed"] * 100)))
+                color = GREEN
+            else:
+                line = self.t("skin_no_bonus")
+                color = GRAY
+            wrapped = wrap_text(line, FS_TINY, 462, max_lines=2)
+            for j, part in enumerate(wrapped):
+                text(surf, part, FS_TINY, color,
+                     (LOGICAL_W // 2, 340 + j * 14), anchor="midtop")
         hint_bar(surf, [self.t("hint_shop"), self.t("hint_tab"),
                         self.t("hint_rarity")])
 

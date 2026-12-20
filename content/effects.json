@@ -99,13 +99,13 @@
   "sort": 8
  },
  {
-  "id": "extra_life",
-  "name_key": "effect_extra_life",
-  "desc_key": "effect_extra_life_desc",
+  "id": "crystal_boost",
+  "name_key": "effect_crystal_boost",
+  "desc_key": "effect_crystal_boost_desc",
   "color": [
-   255,
-   190,
-   60
+   110,
+   235,
+   255
   ],
   "sort": 9
  }

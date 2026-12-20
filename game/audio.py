@@ -29,15 +29,50 @@ def _saw(phase: float) -> float:
     return 2.0 * (phase % 1.0) - 1.0
 
 
+_WAVE_TABLE_N = 512
+_wave_tables: dict = {}
+_env_cache: dict = {}
+
+
+def _wave_table(wave):
+    table = _wave_tables.get(wave)
+    if table is None:
+        table = tuple(wave(k / _WAVE_TABLE_N) for k in range(_WAVE_TABLE_N))
+        _wave_tables[wave] = table
+    return table
+
+
+def _envelope(n, attack, decay):
+    key = (n, attack, decay)
+    env = _env_cache.get(key)
+    if env is None:
+        atk = max(1.0, attack * GEN)
+        inv_n = 1.0 / n
+        env = [min(1.0, i / atk) * ((1.0 - i * inv_n) ** decay) for i in range(n)]
+        if len(_env_cache) > 64:
+            _env_cache.clear()
+        _env_cache[key] = env
+    return env
+
+
 def _tone(freq, dur, wave=_square, gain=0.25, freq_end=None, attack=0.006, decay=1.6):
     n = max(1, int(GEN * dur))
     out = [0.0] * n
+    table = _wave_table(wave)
+    mask = _WAVE_TABLE_N - 1
+    env = _envelope(n, attack, decay)
     phase = 0.0
-    for i in range(n):
-        f = freq if freq_end is None else freq + (freq_end - freq) * (i / n)
-        phase += f / GEN
-        env = min(1.0, i / max(1.0, attack * GEN)) * ((1.0 - i / n) ** decay)
-        out[i] = wave(phase) * gain * env
+    inv_n = 1.0 / n
+    if freq_end is None:
+        inc = freq / GEN
+        for i in range(n):
+            phase += inc
+            out[i] = table[int(phase * _WAVE_TABLE_N) & mask] * gain * env[i]
+    else:
+        delta = freq_end - freq
+        for i in range(n):
+            phase += (freq + delta * i * inv_n) / GEN
+            out[i] = table[int(phase * _WAVE_TABLE_N) & mask] * gain * env[i]
     return out
 
 
@@ -52,12 +87,14 @@ def _music(patterns, bpm, steps=32):
     step = 60.0 / bpm / 2.0
     total = int(GEN * step * steps) + int(GEN * 0.2)
     out = [0.0] * total
-    for pattern, wave, gain in patterns:
+    for entry in patterns:
+        pattern, wave, gain = entry[:3]
+        hold = entry[3] if len(entry) > 3 else 0.92
         for i, note in enumerate(pattern):
             if note is None:
                 continue
             start = int(i * step * GEN)
-            seg = _tone(midi(note), step * 0.92, wave, gain, attack=0.01, decay=1.1)
+            seg = _tone(midi(note), step * hold, wave, gain, attack=0.01, decay=1.1)
             for j, v in enumerate(seg):
                 if start + j < total:
                     out[start + j] += v
@@ -104,19 +141,55 @@ def _build_sfx() -> dict:
     return sfx
 
 
+def _menu_patterns():
+    """Menu theme: 128 steps (8 chords x 16), ~42 s loop at 92 BPM.
+
+    A dreamy A-minor progression with a flowing lead, a walking bass and a
+    quiet arpeggio bed - long enough that the loop does not get annoying.
+    """
+    chords = (
+        (45, (57, 60, 64)),  # Am
+        (41, (53, 57, 60)),  # F
+        (48, (60, 64, 67)),  # C
+        (43, (59, 62, 67)),  # G
+        (45, (57, 60, 64)),  # Am
+        (41, (53, 57, 60)),  # F
+        (38, (57, 62, 65)),  # Dm
+        (40, (56, 59, 64)),  # E
+    )
+    lead = [
+        # Am
+        69, None, 72, None, 76, 79, 76, None, 74, None, 72, 74, 76, None, None, None,
+        # F
+        77, None, 76, 74, 72, None, 74, None, 76, None, 72, None, 69, None, None, None,
+        # C
+        72, None, 76, None, 79, 76, 72, None, 74, 76, 79, None, 84, None, 79, None,
+        # G
+        74, None, 71, None, 74, 79, 81, None, 79, None, 74, 71, 74, None, None, None,
+        # Am
+        81, None, 84, None, 81, 79, 76, None, 72, None, 76, 79, 81, None, 84, None,
+        # F
+        84, None, 81, None, 79, 77, 76, None, 74, None, 72, 74, 76, None, None, None,
+        # Dm
+        77, None, 74, None, 72, 74, 77, None, 81, None, 79, 77, 74, None, 72, None,
+        # E
+        71, None, 74, None, 76, 80, 83, None, 80, None, 76, 71, 68, None, 71, None,
+    ]
+    bass = []
+    arp = []
+    for root, tones in chords:
+        bass += [root, None, None, None, root + 7, None, root + 12, None,
+                 root, None, None, None, root + 7, None, root + 12, None]
+        arp += [None, None, tones[0], None, None, None, tones[1], None,
+                None, None, tones[2], None, None, None, tones[1], None]
+    return [
+        (lead, _triangle, 0.15, 1.25),
+        (bass, _square, 0.085, 0.90),
+        (arp, _triangle, 0.05, 0.55),
+    ]
+
+
 def _build_music() -> dict:
-    menu_lead = [
-        76, None, 79, None, 81, None, 79, None,
-        76, None, 72, None, 74, None, 76, None,
-        77, None, 76, None, 74, None, 72, None,
-        69, None, 72, None, 74, None, 76, None,
-    ]
-    menu_bass = [
-        45, None, 45, None, 52, None, 45, None,
-        48, None, 48, None, 55, None, 48, None,
-        41, None, 41, None, 48, None, 41, None,
-        43, None, 43, None, 50, None, 43, None,
-    ]
     game_lead = [
         69, 72, 76, 72, 69, 72, 76, 79,
         67, 71, 74, 71, 67, 71, 74, 77,
@@ -130,8 +203,7 @@ def _build_music() -> dict:
         31, None, 31, None, 34, None, 36, None,
     ]
     return {
-        "menu": _sound(_music(
-            [(menu_lead, _triangle, 0.16), (menu_bass, _square, 0.10)], bpm=96)),
+        "menu": _sound(_music(_menu_patterns(), bpm=92, steps=128)),
         "game": _sound(_music(
             [(game_lead, _square, 0.10), (game_bass, _triangle, 0.16)], bpm=138)),
     }
